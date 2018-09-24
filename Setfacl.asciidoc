@@ -95,6 +95,8 @@ getfacl — Display file access control lists.
 umask — Get or set the file mode creation mask.
 
 OUTPUT-
+1) https://github.com/tejashwinigour/Unix-Shell-Programming-16CS33/blob/master/IMG_20180923_105013.jpg
+2)
 
 
 
