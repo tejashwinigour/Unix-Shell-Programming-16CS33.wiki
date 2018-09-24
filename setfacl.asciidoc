@@ -10,9 +10,7 @@ The file owner and processes capable of CAP_FOWNER are granted the right to modi
 On current Linux systems, root is the only user with the CAP_FOWNER capability, so you must be the superuser to use setfacl if you are not the owner of the file.
 setfacl syntax
 setfacl [-bkndRLPvh] [{-m|-x} acl_spec] [{-M|-X} acl_file] file ...
-setfacl --restore=file
-
-Description--
+setfacl --restore=file.
 
 The setfacl utility sets Access Control Lists (ACLs) of files and directories. On the command line, a sequence of commands is followed by a sequence of files (which in turn can be followed by another sequence of commands, and so on).
 The options -m and -x expect an ACL on the command line. Multiple ACL entries are separated by commas (","). The options -M and -X read an ACL from a file or from standard input. The ACL entry format is described in the ACL Entries section, below.
@@ -22,32 +20,21 @@ The -x (--remove) and -X (--remove-file) options remove ACL entries. It is not a
 When reading from files using the -M and -X options, setfacl accepts the output produced by getfacl. There is at most one ACL entry per line. After a pound sign ("#"), everything up to the end of the line is treated as a comment.
 If setfacl is used on a file system which does not support ACLs, setfacl operates on the file mode permission bits. If the ACL does not fit completely in the permission bits, setfacl modifies the file mode permission bits to reflect the ACL as closely as possible, writes an error message to standard error, and returns with an exit status greater than 0.
 
-Options-
+Options--
 
--b, --remove-all
-Remove all extended ACL entries. The base ACL entries of the owner, group and others are retained.
--k, --remove-default
-Remove the Default ACL. If no Default ACL exists, no warnings are issued.
--n, --no-mask
-Do not recalculate the effective rights mask. The default behavior of setfacl is to recalculate the ACL mask entry, unless a mask entry was explicitly given. The mask entry is set to the union of all permissions of the owning group, and all named user and group entries. (These are exactly the entries affected by the mask entry).
---mask
-Do recalculate the effective rights mask, even if an ACL mask entry was explicitly given. (See the -n option.)
--d, --default
-All operations apply to the Default ACL. Regular ACL entries in the input set are promoted to Default ACL entries. Default ACL entries in the input set are discarded. (A warning is issued if that happens).
---restore=file
-Restore a permission backup created by "getfacl -R" or similar. All permissions of a complete directory subtree are restored using this mechanism. If the input contains owner comments or group comments, setfacl attempts to restore the owner and owning group. If the input contains flags comments (which define the setuid, setgid, and sticky bits), setfacl sets those three bits accordingly; otherwise, it clears them. This option cannot be mixed with other options except "--test".
---test
-Test mode. Instead of changing the ACLs of any files, the resulting ACLs are listed.
--R, --recursive
-Apply operations to all files and directories recursively. This option cannot be mixed with "--restore".
--L, --logical
-"Logical walk": follow symbolic links to directories. The default behavior is to follow symbolic link arguments, and skip symbolic links encountered in subdirectories. Only effective in combination with -R. This option cannot be mixed with "--restore".
--P, --physical
-"Physical walk": do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R. This option cannot be mixed with "--restore".
--v, --version
-Print the version of setfacl, and exit.
--h, --help
-Print a help message explaining the command line options.
+-b,--remove-all
+-k,--remove-default
+-n,--no-mask
+-m,--mask
+-d,--default
+-r,--restore-file
+-t,--test
+-R,--recursive
+-L,--logical
+-P,--physical
+-v,--version
+-h,--help
+
 --
 A double-dash marks the end of command line options; all remaining parameters are interpreted as file names. This option is especially useful for file names that start with a dash.
 -
@@ -77,8 +64,9 @@ Whenever a Default ACL contains named user entries or named group objects, it mu
 To help the user ensure these rules, setfacl creates entries from existing entries under the following conditions:
 If an ACL contains named user or named group entries, and no mask entry exists, a mask entry containing the same permissions as the group entry is created. Unless the -n option is given, the permissions of the mask entry are further adjusted to include the union of all permissions affected by the mask entry. (See the -n option description).
 If a Default ACL entry is created, and the Default ACL contains no owner, owning group, or others entry, a copy of the ACL owner, owning group, or others entry is added to the Default ACL.
-If a Default ACL contains named user entries or named group entries, and no mask entry exists, a mask entry containing the same permissions as the Default ACL's group entry is added. Unless the -n option is given, the permissions of the mask entry are further adjusted to include the union of all permissions affected by the mask entry. (See the -n option description, above).
-setfacl examples
+If a Default ACL contains named user entries or named group entries, and no mask entry exists, a mask entry containing the same permissions as the Default ACL's group entry is added. Unless the -n option is given, the permissions of the mask entry are further adjusted to include the union of all permissions affected by the mask entry. (See the -n option description, below).
+
+setfacl examples--
 setfacl -m u:lisa:r file
 Grant user lisa read access to file file.
 setfacl -m m::rx file
@@ -95,11 +83,39 @@ getfacl — Display file access control lists.
 umask — Get or set the file mode creation mask.
 
 OUTPUT-
+
 1) https://github.com/tejashwinigour/Unix-Shell-Programming-16CS33/blob/master/IMG_20180923_105013.jpg
 
 2) https://github.com/tejashwinigour/Unix-Shell-Programming-16CS33/blob/master/IMG_20180923_105109.jpg
 
+3) https://github.com/tejashwinigour/Unix-Shell-Programming-16CS33/blob/master/IMG_20180923_105132.jpg
 
+Output Description-
+
+1) $setfacl -n
+
+-n, --no-mask
+Do not recalculate the effective rights mask. The default behavior of setfacl is to recalculate the ACL mask entry, unless a mask entry was explicitly given. The mask entry is set to the union of all permissions of the owning group, and all named user and group entries.
+
+2) $setfacl -d
+
+-d, --default
+All operations apply to the Default ACL. Regular ACL entries in the input set are promoted to Default ACL entries.
+
+3) $setfacl -R
+
+-R, --recursive
+Apply operations to all files and directories recursively. This option cannot be mixed with '--restore'.
+
+4) $setfacl -L
+
+-L, --logical
+Logical walk, follow symbolic links to directories. The default behavior is to follow symbolic link arguments, and skip symbolic links encountered in subdirectories. Only effective in combination with -R. This option cannot be mixed with '--restore'.
+
+5) $setfacl -P
+
+-P, --physical
+Physical walk, do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R. This option cannot be mixed with '--restore'.
 
 
  
